@@ -68,7 +68,10 @@ const conocimientos = [
     <ul class="recientes">
       {recientes.map((r) => (
         <li>
-          <Image src={r.imagen} alt="" widths={[400, 800]} sizes="(max-width: 700px) 89vw, 400px" />
+          {/* repite el enlace de debajo, así que los lectores de pantalla y el tabulador se la saltan */}
+          <a class="imagen" href={`/proyectos/#${r.id}`} tabindex="-1" aria-hidden="true">
+            <Image src={r.imagen} alt="" widths={[400, 800]} sizes="(max-width: 700px) 89vw, 400px" />
+          </a>
           <h4>{r.nombre}</h4>
           <p class="texto">{r.texto}</p>
           <Enlace href={`/proyectos/#${r.id}`}>Ver {r.nombre}</Enlace>
@@ -155,13 +158,14 @@ const conocimientos = [
   .texto { max-width: 34em; margin-top: 0.6rem; text-wrap: pretty; }
   li :global(a) { margin-top: 0.5rem; }
   .recientes { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-  .recientes img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; margin-bottom: 1rem; object-fit: cover; object-position: left top; border: 1px solid var(--raya); }
+  .recientes img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; object-position: left top; border: 1px solid var(--raya); transition: border-color 0.35s; }
+  .recientes .imagen { display: block; margin: 0 0 1rem; padding: 0; background: none; }
   .recientes .texto { margin-top: 0.2rem; }
   .cv { min-width: 0; display: flex; align-items: flex-end; gap: 2rem; }
   .cv > a { flex: 0 1 240px; min-width: 0; padding: 0; background: none; }
   .cv img { display: block; width: 100%; height: auto; border: 1px solid var(--raya); transition: border-color 0.35s; }
   .cv p { max-width: 20em; margin-bottom: 0.5rem; text-wrap: pretty; }
-  @media (hover: hover) { .cv > a:hover img { border-color: var(--tinta); } }
+  @media (hover: hover) { .cv > a:hover img, .imagen:hover img { border-color: var(--tinta); } }
   dl { gap: 0.6rem; }
   dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; }
   .contacto div { align-items: baseline; }

@@ -102,7 +102,8 @@ const proyectos = [
           <h2>{p.nombre}</h2>
           <p>{p.resumen}</p>
         </header>
-        <Captura ancha={p.ancha} movil={p.movil} alt={p.alt} primera={i === 0} />
+        <Captura ancha={p.ancha} movil={p.movil} alt={p.alt} id={p.id}
+          href={p.enlaces[0][1]} etiqueta={`${p.enlaces[0][0]}: ${p.nombre}`} primera={i === 0} />
         <div class="detalle">
           <div class="ficha">
             <p>{p.tecnologias}</p>
