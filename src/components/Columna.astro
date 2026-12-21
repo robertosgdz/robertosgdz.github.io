@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import fija from '../assets/columna/fija.png';
+---
+
+<div class="columna" aria-hidden="true">
+  <Image src={fija} alt="" widths={[300, 600, 900]} sizes="(max-width: 700px) 260px, 320px" loading="eager" fetchpriority="high" />
+  <canvas></canvas>
+  <span class="llave">{'{'}</span>
+  <span class="llave">{'}'}</span>
+</div>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('.columna')!;
+  const lienzo = caja.querySelector('canvas')!;
+
+  async function animar() {
+    try {
+      const [{ crearEscena }, { mover }] = await Promise.all([import('../columna/escena'), import('../columna/movimiento')]);
+      const escena = await crearEscena(lienzo);
+      lienzo.addEventListener('webglcontextlost', () => caja.classList.remove('viva'));
+      mover(lienzo, escena);
+      if (import.meta.env.DEV) Object.assign(window, { __columna: escena });
+      caja.classList.add('viva');
+    } catch (e) {
+      console.warn('Columna 3D no disponible; se muestra la imagen fija.', e);
+    }
+  }
+
+  // La columna 3D pesa más que el resto de la página: se pide cuando la página ya está completa,
+  // el navegador queda libre y la portada está a la vista.
+  function esperar() {
+    const vigia = new IntersectionObserver((entradas) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      vigia.disconnect();
+      if ('requestIdleCallback' in window) requestIdleCallback(animar, { timeout: 2000 });
+      else setTimeout(animar, 200);
+    });
+    vigia.observe(caja);
+  }
+
+  // Se queda la imagen fija, hecha en Cycles, con «reducir movimiento», sin WebGL, con ahorro
+  // de datos o con una conexión lenta (no todos los navegadores informan de la conexión).
+  const red = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const ahorro = red?.saveData || /2g|3g/.test(red?.effectiveType ?? '');
+  if (!ahorro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (document.readyState === 'complete') esperar();
+    else addEventListener('load', esperar, { once: true });
+  }
+</script>
+
+<style>
+  .columna {
+    position: absolute;
+    left: 50%;
+    bottom: var(--bajo);
+    height: min(100% - var(--bajo), var(--ancho) * var(--talla));
+    aspect-ratio: 3.6 / 8.5;
+    transform: translate(-50%, 4.9%);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    container-type: size;
+  }
+  .columna :is(img, canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Las llaves acompañan a la mitad alta de la columna, por encima de los textos de la portada. */
+  .llave {
+    position: absolute;
+    top: 1cqh;
+    right: 93cqw;
+    font-size: 48cqh;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  .llave:last-child { right: auto; left: 93cqw; }
+  canvas { opacity: 0; transition: opacity 0.5s; }
+  .viva canvas { opacity: 1; }
+  .viva img { opacity: 0; transition: opacity 0.3s 0.5s; }
+</style>

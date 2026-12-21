@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import Enlace from './Enlace.astro';
+import { correo, telefono } from '../datos';
+import labstock from '../assets/proyectos/labstock.png';
+import facturas from '../assets/proyectos/facturas.png';
+import cv from '../assets/cv.png';
+
+// Datos del CV de 2027.
+const experiencia = [
+  {
+    donde: 'Grupo IOE, UNADE', puesto: 'Desarrollador full stack', fechas: 'junio – diciembre de 2026',
+    texto: 'Soporte y desarrollo en la plataforma Moodle de la universidad, y automatizaciones en Zoho CRM para toda la empresa.',
+  },
+  {
+    donde: 'aseofi', puesto: 'Desarrollador web', fechas: 'enero de 2026',
+    texto: 'Desarrollo y puesta en producción de la web corporativa, hecha con Astro y desplegada en Firebase Hosting.',
+    web: 'aseofi.com',
+  },
+  {
+    donde: 'CentralisFarma', puesto: 'Desarrollador full stack', fechas: 'octubre de 2024 – junio de 2025',
+    texto: 'Web corporativa en WordPress con funcionalidades a medida en PHP, y mejoras en la gestión de stock y en el flujo de trabajo.',
+    web: 'www.centralisfarma.com',
+  },
+];
+// Cada «id» es el del proyecto en la página de proyectos.
+const recientes = [
+  { id: 'labstock', nombre: 'Labstock', imagen: labstock, texto: 'App móvil a medida para el inventario de un laboratorio.' },
+  { id: 'facturas', nombre: 'Facturas a Excel', imagen: facturas, texto: 'Aplicación web que lee facturas en PDF, las comprueba y las pasa a Excel.' },
+];
+const formacion = [
+  { donde: 'Curso de Especialización en Inteligencia Artificial y Big Data', puesto: 'Formación Profesional, CIFP Carlos III', fechas: '2025 – 2026' },
+  { donde: 'Técnico Superior en Desarrollo de Aplicaciones Web', puesto: 'Formación Profesional, UCAM', fechas: '2023 – 2025' },
+  { donde: 'Título Propio en Modelado y Animación 3D', puesto: 'Universidad de Murcia', fechas: '2019 – 2022' },
+];
+const conocimientos = [
+  ['Web', 'JavaScript, PHP, HTML, CSS, WordPress, Astro'],
+  ['Aplicaciones', 'Flutter, Dart, C#, .NET\u00a0MAUI, Java'],
+  ['IA', 'LangChain, LangGraph, ChromaDB, Ollama, Azure Document Intelligence'],
+  ['Datos', 'Python, SQL, PostgreSQL, Spark, Kafka, Airflow'],
+  ['3D', 'Blender, Substance Painter'],
+  ['Idiomas', 'Castellano nativo e inglés medio'],
+];
+---
+
+<section class="sobre" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+  <div class="fila entrada">
+    <h2 id="titulo-sobre-mi">Sobre mí</h2>
+    <p>Empecé en la animación y el diseño 3D, me pasé al desarrollo web y después me especialicé en inteligencia artificial y big data. Aprendo rápido, me adapto bien y trabajo cómodo en equipo.</p>
+  </div>
+
+  <div class="fila">
+    <h3>Experiencia</h3>
+    <ul>
+      {experiencia.map((e) => (
+        <li>
+          <div class="cabeza"><h4>{e.donde}</h4><span>{e.fechas}</span></div>
+          <p class="puesto">{e.puesto}</p>
+          <p class="texto">{e.texto}</p>
+          {e.web && <Enlace href={`https://${e.web}`}>{e.web.replace('www.', '')}</Enlace>}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="fila">
+    <h3>Proyectos recientes</h3>
+    <ul class="recientes">
+      {recientes.map((r) => (
+        <li>
+          <Image src={r.imagen} alt="" widths={[400, 800]} sizes="(max-width: 700px) 89vw, 400px" />
+          <h4>{r.nombre}</h4>
+          <p class="texto">{r.texto}</p>
+          <Enlace href={`/proyectos/#${r.id}`}>Ver {r.nombre}</Enlace>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="fila">
+    <h3>Formación</h3>
+    <ul>
+      {formacion.map((f) => (
+        <li>
+          <div class="cabeza"><h4>{f.donde}</h4><span>{f.fechas}</span></div>
+          <p class="puesto">{f.puesto}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="fila">
+    <h3>Conocimientos</h3>
+    <dl>
+      {conocimientos.map(([area, lista]) => <div><dt>{area}</dt><dd>{lista}</dd></div>)}
+    </dl>
+  </div>
+
+  <div class="fila">
+    <h3>Currículum</h3>
+    <div class="cv">
+      <a href="/Roberto-Segado-Diaz-CV.pdf" aria-label="Ver el currículum">
+        <Image src={cv} alt="Primera y única página del currículum de Roberto Segado Díaz" widths={[240, 480, 720]} sizes="240px" />
+      </a>
+      <div>
+        <p>Mi experiencia, mi formación y mis conocimientos, en una página.</p>
+        <Enlace href="/Roberto-Segado-Diaz-CV.pdf" download>Descargar el CV en PDF</Enlace>
+      </div>
+    </div>
+  </div>
+
+  <div class="fila">
+    <h3>Contacto</h3>
+    <dl class="contacto">
+      <div><dt>Correo</dt><dd><Enlace href={`mailto:${correo}`}>{correo}</Enlace></dd></div>
+      <div><dt>Teléfono</dt><dd><Enlace href={telefono.enlace}>{telefono.texto}</Enlace></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    width: var(--ancho);
+    margin-inline: auto;
+    padding-block: clamp(72px, 14svh, 150px) clamp(56px, 10svh, 110px);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 2rem;
+    padding-block: clamp(28px, 4.5svh, 44px);
+    border-top: 1px solid var(--raya);
+  }
+  .entrada {
+    align-items: first baseline;
+    padding-block: 0 clamp(56px, 10svh, 104px);
+    border-top: 0;
+  }
+  .entrada p {
+    font-size: clamp(21px, 1vw + 14px, 29px);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  h2, h3, h4 { margin: 0; font-weight: 500; }
+  h2 { font-size: calc(var(--letra) * 0.35); line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+  h3 { font-size: inherit; }
+  h4 { font-size: clamp(19px, 0.5vw + 14px, 22px); line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+  ul, dl { display: grid; gap: clamp(28px, 4svh, 40px); margin: 0; padding: 0; list-style: none; }
+  .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 0.1rem 1.5rem; }
+  .cabeza span { flex: none; }
+  .cabeza span, .puesto, dt { color: var(--tinta-2); }
+  .texto { max-width: 34em; margin-top: 0.6rem; text-wrap: pretty; }
+  li :global(a) { margin-top: 0.5rem; }
+  .recientes { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .recientes img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; margin-bottom: 1rem; object-fit: cover; object-position: left top; border: 1px solid var(--raya); }
+  .recientes .texto { margin-top: 0.2rem; }
+  .cv { min-width: 0; display: flex; align-items: flex-end; gap: 2rem; }
+  .cv > a { flex: 0 1 240px; min-width: 0; padding: 0; background: none; }
+  .cv img { display: block; width: 100%; height: auto; border: 1px solid var(--raya); transition: border-color 0.35s; }
+  .cv p { max-width: 20em; margin-bottom: 0.5rem; text-wrap: pretty; }
+  @media (hover: hover) { .cv > a:hover img { border-color: var(--tinta); } }
+  dl { gap: 0.6rem; }
+  dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; }
+  .contacto div { align-items: baseline; }
+  .contacto :global(a) { padding-top: 0; }
+  dd { margin: 0; text-wrap: pretty; }
+
+  @media (max-width: 700px) {
+    .fila { grid-template-columns: 1fr; row-gap: 1.25rem; }
+    h2 { font-size: calc(var(--letra) * 0.62); }
+    .recientes { grid-template-columns: 1fr; }
+    .cv { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .cv > a { flex: none; width: 240px; }
+    .cabeza { flex-direction: column; }
+    dl div { grid-template-columns: 6.75rem 1fr; gap: 0.75rem; }
+    .contacto { gap: 1rem; }
+    .contacto div { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>

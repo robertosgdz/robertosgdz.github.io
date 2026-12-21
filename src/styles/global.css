@@ -1,0 +1,164 @@
+:root {
+  --fondo: #f4f2ee;
+  --tinta: #16181a;
+  --tinta-2: #595c5e;
+  --raya: #d5d2cc;
+  --margen: clamp(20px, 5.5vw, 136px);
+  /* ancho común: lo que mide el nombre, la raya y los textos */
+  --ancho: min(100vw - 2 * var(--margen), 1240px, 128svh);
+  --letra: calc(var(--ancho) / 5);
+  --talla: 1.15;                 /* alto máximo de la columna, en anchos */
+  --bajo: calc(var(--letra) * 0.15);   /* distancia de la columna al pie de la portada */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--tinta); color: #fff; }
+
+h1, p { margin: 0; }
+
+/* transparente: flota sobre la portada, a los lados de la columna */
+.cabecera {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding-block: clamp(16px, 2.9svh, 28px) 14px;
+  border-bottom: 1px solid transparent;
+}
+.cabecera.sigue { position: fixed; }
+.cabecera.suelta { background: var(--fondo); border-color: var(--raya); }
+.cabecera nav { display: flex; gap: 2rem; width: var(--ancho); margin-inline: auto; }
+.cabecera a:nth-child(3) { margin-left: auto; }
+
+main { display: flex; flex: 1; flex-direction: column; }
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  width: var(--ancho);
+  margin-inline: auto;
+  padding-block: clamp(18px, 2.6svh, 28px);
+  border-top: 1px solid var(--raya);
+  color: var(--tinta-2);
+}
+.pie div { display: flex; gap: 2rem; color: var(--tinta); }
+
+.portada {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-content: center;
+  grid-template-columns: var(--ancho);
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.cima {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 400px;
+}
+
+.datos, h1 { position: relative; }
+.datos { z-index: 1; }          /* al seleccionar, el fondo del nombre no tapa esta línea */
+
+.datos {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: calc(var(--letra) * 0.06);
+  font-size: clamp(13px, 0.55vw + 8px, 16px);
+  line-height: 1.4;
+  color: var(--tinta-2);
+}
+.datos p { max-width: calc(50% - min(var(--ancho) * var(--talla), 78svh) * 0.095 - 12px); text-wrap: balance; }
+.datos p:last-child { text-align: right; }
+
+h1 {
+  margin-left: -0.065em;
+  font-size: var(--letra);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.nombre {
+  position: relative;
+  margin-top: 0.15em;
+  font-size: clamp(16px, 0.6vw + 12px, 21px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.frase {
+  display: flex;
+  justify-content: space-between;
+  align-items: first baseline;
+  gap: 1rem 2rem;
+  margin-top: clamp(16px, calc(var(--letra) * 0.1), 28px);
+  padding: clamp(20px, 2.9svh, 28px) 0 clamp(28px, 5.4svh, 56px);
+  border-top: 1px solid var(--raya);
+  font-size: clamp(19px, 0.9vw + 13px, 26px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.frase p:first-child { max-width: 27em; }
+.disponible { flex: none; font-size: 17px; letter-spacing: 0; color: var(--tinta-2); }
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding-block: 0.45em 0.3em;
+  font-size: 17px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+a[href^='#'] svg, a[download] svg { rotate: 90deg; }      /* dentro de la página y al descargar, la flecha apunta hacia abajo */
+a[href='#top'] svg { rotate: -90deg; }
+@media (hover: hover) {
+  a:hover { background-size: 0 1px; background-position: 100% 100%; }
+  a:hover svg { transform: translateX(4px); }
+}
+a:focus-visible { outline: 2px solid var(--tinta); outline-offset: 5px; border-radius: 2px; }
+
+@media (max-width: 700px) {
+  :root { --talla: 1.5; --bajo: calc(var(--letra) * 0.15 + 30px); }   /* deja libre el nombre completo */
+  /* en el móvil los cuatro enlaces ocupan el ancho: la columna empieza debajo */
+  .cabecera nav { justify-content: space-between; gap: 0.5rem; }
+  .cabecera a { font-size: 15px; }
+  .cabecera a:nth-child(3) { margin-left: 0; }
+  .cabecera svg { display: none; }
+  .frase { flex-direction: column; }
+  .cima { margin-top: 48px; min-height: 400px; }
+  a { padding-block: 0.75em 0.3em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

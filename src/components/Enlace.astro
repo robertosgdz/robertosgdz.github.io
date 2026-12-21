@@ -1,0 +1,6 @@
+---
+interface Props { href: string; download?: boolean }
+const { href, download } = Astro.props;
+---
+
+<a href={href} download={download}><slot /><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4" /></svg></a>

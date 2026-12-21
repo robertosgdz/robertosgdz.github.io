@@ -1,0 +1,28 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Columna from '../components/Columna.astro';
+import SobreMi from '../components/SobreMi.astro';
+import { disponible } from '../datos';
+
+const frase = 'Desarrollo webs y aplicaciones a medida de principio a fin, con\u00a0IA donde aporta y 3D\u00a0donde sorprende.';
+const descripcion = 'Roberto Segado Díaz, desarrollador full stack en Cartagena (Murcia), especialista en IA y Big Data y con formación en 3D.';
+---
+
+<Pagina titulo="Roberto Segado Díaz (RobertoSgD), desarrollador full stack" descripcion={descripcion}>
+  <div class="portada">
+    <div class="cima">
+      <Columna />
+      <div class="datos">
+        <p>Desarrollador full stack, especialista en IA y Big Data y diseñador 3D</p>
+        <p>Cartagena, Murcia</p>
+      </div>
+      <h1>RobertoSgD</h1>
+      <p class="nombre">Roberto Segado Díaz</p>
+    </div>
+    <div class="frase">
+      <p>{frase}</p>
+      <p class="disponible">{disponible}</p>
+    </div>
+  </div>
+  <SobreMi />
+</Pagina>

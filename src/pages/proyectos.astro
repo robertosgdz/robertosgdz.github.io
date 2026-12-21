@@ -1,0 +1,154 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Captura from '../components/Captura.astro';
+import Enlace from '../components/Enlace.astro';
+import aseofi from '../assets/proyectos/aseofi.png';
+import aseofiMovil from '../assets/proyectos/aseofi-movil.png';
+import centralis from '../assets/proyectos/centralis.png';
+import centralisMovil from '../assets/proyectos/centralis-movil.png';
+import facturas from '../assets/proyectos/facturas.png';
+import facturasMovil from '../assets/proyectos/facturas-movil.png';
+import agente from '../assets/proyectos/agente.png';
+import agenteMovil from '../assets/proyectos/agente-movil.png';
+import analitica from '../assets/proyectos/analitica.png';
+import analiticaMovil from '../assets/proyectos/analitica-movil.png';
+import labstock from '../assets/proyectos/labstock.png';
+import labstockMovil from '../assets/proyectos/labstock-movil.png';
+
+// Primero los trabajos para empresas (textos del CV y de cada web); después, los propios (textos de sus README).
+const proyectos = [
+  {
+    id: 'aseofi', nombre: 'aseofi',
+    resumen: 'La web corporativa de una plataforma para asegurar facturas sueltas.',
+    ancha: aseofi, movil: aseofiMovil,
+    alt: 'Portada de aseofi.com: «Cada operación está protegida, tú sigues creciendo», con las ventajas del servicio y un botón para contactar con un especialista.',
+    partes: [
+      ['Qué es', 'aseofi permite a una empresa asegurar solo las facturas que quiera, sin comprometer toda su cartera ni llegar a un mínimo de facturación. La web explica cómo funciona, resuelve las preguntas frecuentes y recoge las consultas.'],
+      ['Mi parte', 'El desarrollo de la web con Astro y su puesta en producción en Firebase Hosting.'],
+    ],
+    tecnologias: 'Astro, Firebase Hosting',
+    enlaces: [['Visitar la web', 'https://aseofi.com']],
+  },
+  {
+    id: 'centralisfarma', nombre: 'CentralisFarma',
+    resumen: 'La web corporativa de una distribuidora farmacéutica con almacenes en Murcia y Albacete.',
+    ancha: centralis, movil: centralisMovil,
+    alt: 'Portada de centralisfarma.com: «Bienvenidos a CentralisFarma, la nueva era de la distribución farmacéutica», con el menú y el acceso al área privada.',
+    partes: [
+      ['Qué es', 'Presenta la empresa y sus condiciones a las farmacias, que pueden pedir información para hacerse socias o entrar en su área privada.'],
+      ['Mi parte', 'La web en WordPress, con funcionalidades a medida en PHP. Además de la web, mejoré procesos internos de gestión de stock y el flujo de trabajo de la empresa.'],
+    ],
+    tecnologias: 'WordPress, PHP',
+    enlaces: [['Visitar la web', 'https://www.centralisfarma.com']],
+  },
+  {
+    id: 'facturas', nombre: 'Facturas a Excel',
+    resumen: 'Una aplicación web que lee facturas en PDF, avisa de lo que no cuadra y las pasa a Excel.',
+    ancha: facturas, movil: facturasMovil,
+    alt: 'Revisión de una factura de ejemplo: el PDF a la izquierda y, a la derecha, los datos leídos con el aviso de que el NIF no es válido y el total no cuadra.',
+    partes: [
+      ['Qué hace', 'Subes uno o varios PDF y Azure AI saca el número, las fechas, el emisor, el destinatario, los conceptos y los importes. Corriges lo que haga falta con la factura al lado y descargas un Excel con todas o solo con las que elijas.'],
+      ['Lo que Azure no hace', 'Azure lee, pero no comprueba. La aplicación valida los NIF, mira que base, IVA y retención den el total y busca la retención de IRPF, que Azure no devuelve. Si un dato no es seguro, lo deja vacío y avisa en lugar de inventarlo.'],
+    ],
+    tecnologias: 'React, TypeScript, FastAPI, SQLite, Azure AI Document Intelligence, Docker',
+    enlaces: [['Ver el código', 'https://github.com/robertosgdz/Facturas_Excel']],
+  },
+  {
+    id: 'agente', nombre: 'Agente RPA\u00a0+\u00a0RAG',
+    resumen: 'Le pides algo por escrito y lo hace en una aplicación web real, con un navegador automatizado.',
+    ancha: agente, movil: agenteMovil,
+    alt: 'Conversación con el agente: tras corregir el precio a 15 euros, muestra los datos del producto, espera el sí y confirma que el alta está hecha.',
+    partes: [
+      ['Qué hace', 'Le escribes «da de alta una camiseta negra a 19,99, 25 unidades». Busca el procedimiento grabado que corresponde, extrae los datos, te los enseña para que los confirmes o los corrijas y los introduce en la web. Todo funciona en local, en tu propio equipo.'],
+      ['Lo que no decide el modelo', 'El modelo elige qué herramienta usar, pero validar los datos y pedir confirmación son pasos fijos, y se ejecuta justo lo que has confirmado. Cada respuesta empieza con el resultado real del robot, para que el modelo no cuente acciones que no ha hecho.'],
+    ],
+    tecnologias: 'Python, LangGraph, ChromaDB, Playwright, FastAPI, .NET\u00a0MAUI, LM\u00a0Studio',
+    enlaces: [['Ver el código', 'https://github.com/robertosgdz/LANGCHAIN']],
+  },
+  {
+    id: 'analitica', nombre: 'Analítica de una tienda online',
+    resumen: 'Un proceso de datos que convierte 2,7 millones de eventos reales en un panel que cualquiera puede leer.',
+    ancha: analitica, movil: analiticaMovil,
+    alt: 'Panel con las cifras de la tienda y el embudo de compra: 1.755.781 sesiones ven un producto, 36.677 lo añaden al carrito y 10.722 compran.',
+    partes: [
+      ['Qué hace', 'Limpia los datos, aparta los erróneos con su motivo, agrupa la actividad en sesiones y calcula el embudo de compra y las visitas repetidas. El resultado es un informe y un panel web. Si llegan archivos nuevos, los suma sin procesar dos veces los anteriores.'],
+      ['Qué cuentan los datos', 'Solo el 2,1\u00a0% de las sesiones que ven un producto añade algo al carrito. Y 132 visitantes, el 0,01\u00a0%, suman el 22,8\u00a0% de los productos comprados: inflaban las conclusiones, así que el panel permite quitarlos y ver cómo cambian las cifras.'],
+    ],
+    tecnologias: 'Python, pandas, SQLite, Parquet, JavaScript, GitHub Actions',
+    nota: ['Datos de Retailrocket, con licencia', 'CC BY-NC-SA 4.0'],
+    enlaces: [['Abrir el panel', 'https://robertosgdz.github.io/analitica-tienda-online/'], ['Ver el código', 'https://github.com/robertosgdz/analitica-tienda-online']],
+  },
+  {
+    id: 'labstock', nombre: 'Labstock',
+    resumen: 'Una app móvil hecha a medida para llevar el inventario de un laboratorio.',
+    ancha: labstock, movil: labstockMovil,
+    alt: 'Cuatro pantallas de la app con artículos de ejemplo: alertas de stock, inventario, edición de un artículo y exportación a Excel.',
+    partes: [
+      ['Qué hace', 'Escaneas el código de barras de un artículo con la cámara, ajustas las unidades y la app avisa de lo que está bajo mínimos o agotado. Con un botón, todo el inventario sale en un Excel listo para enviar por correo o WhatsApp.'],
+      ['Pensada para el día a día', 'Funciona sin conexión, porque los datos se guardan en el propio teléfono. Al actualizarla, las instalaciones antiguas ganan los campos nuevos sin perder artículos. 24 pruebas automáticas revisan las reglas de stock, la base de datos y el Excel en cada cambio.'],
+    ],
+    tecnologias: 'Flutter, Dart, SQLite, Provider, GitHub Actions',
+    enlaces: [['Ver el código', 'https://github.com/robertosgdz/labstock']],
+  },
+];
+---
+
+<Pagina titulo="Proyectos | Roberto Segado Díaz" descripcion="Trabajos de Roberto Segado Díaz explicados: webs corporativas para aseofi y CentralisFarma, aplicaciones con IA, analítica de datos y una app móvil.">
+  <div class="proyectos">
+    <h1>Proyectos</h1>
+    {proyectos.map((p, i) => (
+      <article id={p.id}>
+        <header>
+          <h2>{p.nombre}</h2>
+          <p>{p.resumen}</p>
+        </header>
+        <Captura ancha={p.ancha} movil={p.movil} alt={p.alt} primera={i === 0} />
+        <div class="detalle">
+          <div class="ficha">
+            <p>{p.tecnologias}</p>
+            {p.nota && <p>{p.nota[0]} <span class="junto">{p.nota[1]}</span></p>}
+            <div class="enlaces">{p.enlaces.map(([texto, destino]) => <Enlace href={destino}>{texto}</Enlace>)}</div>
+          </div>
+          {p.partes.map(([titulo, texto]) => <div><h3>{titulo}</h3><p>{texto}</p></div>)}
+        </div>
+      </article>
+    ))}
+    <p class="resto">El resto de mis proyectos, con su código y sus instrucciones, está en <Enlace href="https://github.com/robertosgdz?tab=repositories">GitHub</Enlace></p>
+  </div>
+</Pagina>
+
+<style>
+  .proyectos {
+    width: var(--ancho);
+    margin-inline: auto;
+    padding-block: clamp(96px, 15svh, 150px) clamp(56px, 10svh, 110px);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  h1 { margin-bottom: clamp(28px, calc(var(--letra) * 0.28), 72px); }
+  article { padding-block: clamp(28px, 4.5svh, 44px) clamp(64px, 12svh, 120px); border-top: 1px solid var(--raya); }
+  article header, .detalle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; }
+  article header { align-items: first baseline; margin-bottom: clamp(24px, 4svh, 40px); }
+  article header p { grid-column: span 2; font-size: clamp(20px, 0.8vw + 13px, 25px); line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
+  h2, h3 { margin: 0; font-weight: 500; }
+  h2 { font-size: clamp(26px, 1.6vw + 14px, 38px); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  h3 { margin-bottom: 0.4rem; font-size: inherit; }
+  .detalle { margin-top: clamp(24px, 4svh, 36px); }
+  .detalle p { text-wrap: pretty; }
+  .ficha > p { max-width: 20em; margin-bottom: 0.6rem; color: var(--tinta-2); }
+  .junto { white-space: nowrap; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.9rem; }
+  .resto { padding-top: clamp(28px, 4.5svh, 44px); border-top: 1px solid var(--raya); font-size: clamp(20px, 0.8vw + 13px, 25px); line-height: 1.5; letter-spacing: -0.015em; }
+  .resto :global(a) { padding-block: 0; font-size: inherit; }
+
+  @media (max-width: 900px) {
+    .detalle { grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; }
+    .ficha { grid-column: 1 / -1; order: 1; }
+    .ficha > p { max-width: none; }
+  }
+  @media (max-width: 700px) {
+    article header, .detalle { grid-template-columns: 1fr; }
+    article header { row-gap: 0.6rem; }
+    article header p { grid-column: auto; }
+  }
+</style>

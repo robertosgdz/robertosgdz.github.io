@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../layouts/Pagina.astro';
+import Enlace from '../components/Enlace.astro';
+import rota from '../assets/columna/rota.png';
+
+const aviso = 'Esta página no existe o ha cambiado de dirección.';
+---
+
+<Pagina titulo="Página no encontrada | Roberto Segado Díaz" descripcion={aviso} error>
+  <div class="portada">
+    <div class="cima" style={`--forma: ${rota.width / rota.height}`}>
+      <div class="hueco" aria-hidden="true"><span>{'{'}</span><span>{'}'}</span></div>
+      <Image src={rota} alt="" widths={[640, 960, 1280, 1600, 2000, rota.width]} sizes="min(89vw, 1240px)" loading="eager" fetchpriority="high" />
+      <h1>Error 404</h1>
+    </div>
+    <div class="frase">
+      <p>{aviso}</p>
+      <Enlace href="/">Volver al inicio</Enlace>
+    </div>
+  </div>
+</Pagina>
+
+<style>
+  /* La misma portada que el inicio, con la columna caída encima del título. */
+  .cima {
+    --techo: 88px;                              /* sitio para la cabecera */
+    --suelo: calc(var(--letra) * 0.92);         /* del pie del título a la base de la imagen */
+    --alto: calc(var(--ancho) / var(--forma));  /* lo que mide la imagen a todo el ancho */
+    min-height: calc(var(--techo) + var(--suelo) + var(--alto) * 0.7);
+  }
+  img {
+    position: absolute;
+    left: 0;
+    bottom: var(--suelo);
+    width: auto;
+    height: min(100% - var(--suelo) - var(--techo), var(--alto));
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* En pantallas altas queda sitio encima de la imagen: ahí van las llaves del inicio, ya vacías. */
+  .hueco {
+    position: absolute;
+    inset: var(--techo) 0 calc(var(--suelo) + var(--alto));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    container-type: size;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hueco span { font-size: min(76cqh, 70cqw); font-weight: 300; line-height: 1; }
+  .hueco span + span { margin-left: 0.76em; }
+  @container (min-aspect-ratio: 5 / 2) {         /* si el hueco es bajo, no caben */
+    .hueco span { display: none; }
+  }
+
+  @media (max-width: 700px) {
+    .cima { --techo: 36px; }                    /* en el móvil la portada ya empieza debajo de la cabecera */
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/figtree/wght.css';
+import '../styles/global.css';
+import letra from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import Enlace from '../components/Enlace.astro';
+
+// `error` es para la página 404: no tiene dirección propia y los buscadores no deben guardarla.
+interface Props { titulo: string; descripcion: string; error?: boolean }
+const { titulo, descripcion, error = false } = Astro.props;
+
+const url = !error && Astro.site && new URL(Astro.url.pathname, Astro.site);
+const imagen = Astro.site && new URL('/compartir.jpg', Astro.site);
+// Quién soy, en el formato que leen los buscadores (solo en la portada).
+const persona = Astro.url.pathname === '/' && {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Roberto Segado Díaz',
+    alternateName: 'RobertoSgD',
+    jobTitle: 'Desarrollador full stack',
+    description: descripcion,
+    url, image: imagen,
+    address: { '@type': 'PostalAddress', addressLocality: 'Cartagena', addressRegion: 'Murcia', addressCountry: 'ES' },
+    knowsAbout: ['Desarrollo web', 'Aplicaciones móviles', 'Inteligencia artificial', 'Big Data', 'Diseño 3D'],
+    sameAs: ['https://www.linkedin.com/in/robertosegd', 'https://github.com/robertosgdz'],
+  },
+};
+
+// Cabecera: se quita la página en la que estás y quedan cuatro enlaces, dos a cada lado.
+// En la de error se quita «Inicio», que ya va en el texto.
+const aqui = error ? '/' : Astro.url.pathname.replace(/\/?$/, '/');
+const menu = [
+  ['Inicio', '/'],
+  ['Sobre mí', aqui === '/' && !error ? '#sobre-mi' : '/#sobre-mi'],
+  ['Proyectos', '/proyectos/'],
+  ['LinkedIn', 'https://www.linkedin.com/in/robertosegd'],
+  ['Contacto', '/contacto/'],
+].filter(([, destino]) => destino !== aqui);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {error && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f4f2ee" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
+    {url && <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="RobertoSgD" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {url && <meta property="og:url" content={url} />}
+    {imagen && (
+      <>
+        <meta property="og:image" content={imagen} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="RobertoSgD, con una columna jónica de mármol entre llaves" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    {persona && <script is:inline type="application/ld+json" set:html={JSON.stringify(persona).replace(/</g, '\\u003c')} />}
+    <link rel="preload" as="font" type="font/woff2" href={letra} crossorigin />
+  </head>
+  <body>
+    <header class="cabecera">
+      <nav aria-label="Principal">
+        {menu.map(([texto, destino]) => <Enlace href={destino}>{texto}</Enlace>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="pie">
+      <p>© {new Date().getFullYear()} Roberto Segado Díaz</p>
+      <div>
+        <Enlace href="https://github.com/robertosgdz">GitHub</Enlace>
+        <Enlace href="#top">Volver arriba</Enlace>
+      </div>
+    </footer>
+    <script>
+      // La cabecera se va con la página al bajar y vuelve en cuanto se sube un poco.
+      const cabecera = document.querySelector<HTMLElement>('.cabecera')!;
+      let antes = Math.max(0, scrollY);
+      let subida = Math.min(antes, cabecera.offsetHeight);   // píxeles de cabecera que quedan fuera
+      const colocar = () => {
+        const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+        subida = Math.max(0, Math.min(subida + y - antes, cabecera.offsetHeight + 1, y));
+        antes = y;
+        cabecera.style.transform = `translateY(${-subida}px)`;
+        cabecera.classList.toggle('suelta', subida < y);      // ya no está en su sitio: necesita fondo
+      };
+      cabecera.classList.add('sigue');
+      colocar();
+      addEventListener('scroll', colocar, { passive: true });
+      addEventListener('resize', colocar);
+      cabecera.addEventListener('focusin', () => { subida = 0; colocar(); });
+    </script>
+  </body>
+</html>

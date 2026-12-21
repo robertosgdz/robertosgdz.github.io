@@ -1,0 +1,20 @@
+---
+// Captura de un proyecto: entera en pantallas anchas y, en el móvil, un recorte que se pueda leer.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props { ancha: ImageMetadata; movil: ImageMetadata; alt: string; primera?: boolean }
+const { ancha, movil, alt, primera } = Astro.props;
+const grande = await getImage({ src: ancha, format: 'webp', quality: 86, widths: [900, 1280, ancha.width].filter((w) => w <= ancha.width) });
+const chica = await getImage({ src: movil, format: 'webp', quality: 86 });
+---
+
+<picture>
+  <source media="(max-width: 700px)" srcset={chica.src} width={movil.width} height={movil.height} />
+  <img src={grande.src} srcset={grande.srcSet.attribute} sizes="min(89vw, 1240px)" width={ancha.width} height={ancha.height}
+    alt={alt} loading={primera ? 'eager' : 'lazy'} decoding="async" />
+</picture>
+
+<style>
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--raya); }
+</style>

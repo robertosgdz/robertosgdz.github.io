@@ -1,0 +1,95 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Enlace from '../components/Enlace.astro';
+import { correo, disponible, telefono } from '../datos';
+---
+
+<Pagina titulo="Contacto | Roberto Segado Díaz" descripcion="Datos de contacto de Roberto Segado Díaz, desarrollador full stack en Cartagena (Murcia): correo, teléfono, LinkedIn y GitHub.">
+  <div class="contacto">
+    <h1>Contacto</h1>
+
+    <div class="correo">
+      <p>{disponible} Si tienes un proyecto, una oferta o una duda sobre algo de lo que has visto aquí, mándame un correo.</p>
+      <a class="direccion" href={`mailto:${correo}`}>{correo}</a>
+      <button type="button" hidden data-correo={correo}><span aria-live="polite">Copiar la dirección</span></button>
+    </div>
+
+    <dl>
+      <div><dt>Teléfono</dt><dd><Enlace href={telefono.enlace}>{telefono.texto}</Enlace></dd></div>
+      <div><dt>LinkedIn</dt><dd><Enlace href="https://www.linkedin.com/in/robertosegd">robertosegd</Enlace></dd></div>
+      <div><dt>GitHub</dt><dd><Enlace href="https://github.com/robertosgdz">robertosgdz</Enlace></dd></div>
+      <div><dt>Dónde estoy</dt><dd>Cartagena, Murcia</dd></div>
+    </dl>
+  </div>
+</Pagina>
+
+<script>
+  // Para quien no tiene programa de correo: el botón solo aparece si el navegador permite copiar.
+  const boton = document.querySelector<HTMLButtonElement>('.correo button')!;
+  const texto = boton.querySelector('span')!;
+  const original = texto.textContent;
+  let vuelta = 0;
+  if (navigator.clipboard) boton.hidden = false;
+  boton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(boton.dataset.correo!);
+      texto.textContent = 'Dirección copiada';
+    } catch {
+      texto.textContent = 'No se ha podido copiar';
+    }
+    clearTimeout(vuelta);
+    vuelta = window.setTimeout(() => { texto.textContent = original; }, 2500);
+  });
+</script>
+
+<style>
+  .contacto {
+    display: flex;
+    flex-direction: column;
+    width: var(--ancho);
+    flex: 1;
+    margin-inline: auto;
+    padding-block: clamp(80px, 10.8svh, 150px) clamp(28px, 4svh, 64px);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  h1 { margin-bottom: clamp(24px, calc(var(--letra) * 0.2), 56px); }
+  .correo { padding-block: clamp(24px, 4svh, 44px) clamp(40px, 5svh, 88px); border-top: 1px solid var(--raya); }
+  .correo p { max-width: 34em; font-size: clamp(20px, 0.8vw + 13px, 25px); line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
+  /* la dirección ocupa todo el ancho, como el título de la portada */
+  .direccion {
+    display: block;
+    width: fit-content;
+    margin-top: clamp(20px, 4svh, 56px);
+    padding-block: 0 0.14em;
+    font-size: calc(var(--ancho) / 13.1);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    background-size: 100% max(1px, 0.03em);
+  }
+  button {
+    margin-top: 1.25rem;
+    padding: 0.45em 0 0.3em;
+    border: 0;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  button:focus-visible { outline: 2px solid var(--tinta); outline-offset: 5px; border-radius: 2px; }
+  @media (hover: hover) {
+    .direccion:hover { background-size: 0 max(1px, 0.03em); }
+    button:hover { background-size: 0 1px; background-position: 100% 100%; }
+  }
+  dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.25rem 2rem; margin: auto 0 0; padding-top: clamp(24px, 4svh, 44px); border-top: 1px solid var(--raya); }
+  dt { margin-bottom: 0.2rem; color: var(--tinta-2); }
+  dd { margin: 0; padding-block: 0.1em; }
+  dd :global(a) { padding-top: 0; }
+
+  @media (max-width: 700px) {
+    dl { grid-template-columns: 1fr; }
+    dl div { display: grid; grid-template-columns: 6.75rem 1fr; align-items: baseline; gap: 0.75rem; }
+    dt { margin: 0; }
+  }
+</style>
