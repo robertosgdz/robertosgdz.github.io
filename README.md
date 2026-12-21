@@ -27,6 +27,11 @@ pnpm preview    # sirve dist/ para comprobarla
 | Colores, tamaños y márgenes | `src/styles/global.css` |
 | Velocidad de giro y respuesta al ratón | constantes al principio de `src/columna/movimiento.ts` |
 
+## Publicar
+
+La web está en https://robertosgdz.github.io. Cada `git push` a `main` la compila y la publica
+(`.github/workflows/publicar.yml`); tarda alrededor de un minuto.
+
 ## Cómo se consigue el aspecto de Cycles
 
 El sol y el contraluz se calculan en el navegador, con sombras de borde variable. Los rebotes de luz,

@@ -18,8 +18,18 @@ const urls = import.meta.glob<string>('../assets/columna/*.webp', { eager: true,
 const RAD = Math.PI / 180;
 const ALTURA = 7.45;
 
+/** Descarga un archivo. El alojamiento falla a veces de forma puntual: lo pide hasta tres veces. */
+async function pedir(url: string) {
+  for (let intento = 1; ; intento++) {
+    const r = await fetch(url).catch((e) => { if (intento === 3) throw e; });
+    if (r?.ok) return r;
+    if (intento === 3) throw new Error(`${r?.status} al descargar ${url}`);
+    await new Promise((sigue) => setTimeout(sigue, 500 * intento));
+  }
+}
+
 async function cargarMapa(nombre: string, lado: number, gris: boolean, aniso: number, color = !gris) {
-  const r = await fetch(urls[`../assets/columna/${nombre}_${lado}.webp`]);
+  const r = await pedir(urls[`../assets/columna/${nombre}_${lado}.webp`]);
   const t = new Texture(await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }));
   t.flipY = false;
   t.format = gris ? RedFormat : RGBAFormat;
@@ -33,7 +43,7 @@ async function cargarMapa(nombre: string, lado: number, gris: boolean, aniso: nu
 }
 
 async function cargarAgx() {
-  const t = new Data3DTexture(new Uint8Array(await (await fetch(tablaAgx)).arrayBuffer()), 33, 33, 33);
+  const t = new Data3DTexture(new Uint8Array(await (await pedir(tablaAgx)).arrayBuffer()), 33, 33, 33);
   t.format = RGBAFormat;
   t.minFilter = t.magFilter = LinearFilter;
   t.colorSpace = NoColorSpace;
@@ -82,7 +92,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement) {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
   const [gltf, agx, marmol, hueco, fija, ...grises] = await Promise.all([
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(modelo),
+    pedir(modelo).then((r) => r.arrayBuffer()).then((b) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b, '')),
     cargarAgx(),
     cargarMapa('marmol', ladoMarmol, false, aniso),
     cargarMapa('hueco', 1024, true, aniso),
